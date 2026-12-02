@@ -6,7 +6,7 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Cleaning-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![SciPy](https://img.shields.io/badge/SciPy_%26_Statsmodels-A%2FB_Testing-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Funnel_%26_Cohorts-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-Star_Schema_%26_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![Power BI](https://img.shields.io/badge/Power_BI-Constellation_Schema_%26_DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
 **🌐 Languages / Idiomas:** [🇺🇸 English](#-english) | [🇪🇸 Español](#-español)
@@ -34,7 +34,7 @@
 3. **Conversion Diagnostics (`PostgreSQL`):** Build the full user conversion funnel (`first_visit` → `purchase`) and pinpoint the critical drop-off bottleneck.
 4. **Longitudinal Retention (`PostgreSQL`):** Measure weekly active retention (`W1` to `W3`) across monthly registration cohorts.
 5. **Causal Impact Validation (`Python` / Inferential Statistics):** Evaluate via hypothesis testing whether the checkout UI modification drives a statistically significant lift in conversion rate.
-6. **Executive Communication (`Power BI`):** Deliver an interactive two-page BI report (*Overview Ejecutivo* and *Detalle por Producto* with drill-through capabilities).
+6. **Executive Communication (`Power BI`):** Deliver an interactive two-page BI report (*Overview Ejecutivo* and *Detalle por Producto* with drill-through capabilities) integrating full P&L metrics.
 
 ---
 
@@ -64,9 +64,9 @@
    * Built monthly cohorts via `DATE_TRUNC('month', CAST(fecha_registro AS DATE))` joined to `user_activity` for weekly retention windows (`days 1–7`, `8–14`, and `15–21`).
 4. **A/B Experimentation (`SciPy` & `Statsmodels`):**
    * Executed a two-sided **two-proportion Z-test** (`proportions_ztest`) cross-checked with a **Chi-square test of independence** (`chi2_contingency`) at `alpha = 0.05`, segmented by device (`desktop` vs. `mobile`).
-5. **Star Schema & BI Reporting (`Power BI Desktop` · `DAX`):**
-   * Designed a **Star Schema** linking `orders_clean` to `catalog_clean`, `Dim_Fecha`, `Dim_Pais`, and `Dim_Canal`, alongside a dedicated `_Medidas` table (excluding `marketing_clean` from the visual model to avoid granularity duplication).
-   * Implemented DAX time-intelligence measures (`Revenue Mes Anterior`, MoM deltas) and dynamic conditional formatting for negative-margin alerts.
+5. **Constellation Schema & BI Reporting (`Power BI Desktop` · `DAX`):**
+   * Designed a **Constellation (Galaxy) Schema** linking both fact tables (`orders_clean` and `marketing_clean`) through shared conformed dimensions (`Dim_Fecha`, `Dim_Pais`, and `Dim_Canal`), alongside `catalog_clean` and a dedicated `_Medidas` table.
+   * Implemented DAX time-intelligence and P&L measures (`Gasto Marketing`, `Profit Neto`, `Margen Neto %`, `Revenue Mes Anterior`, MoM deltas) and dynamic conditional formatting for negative-margin alerts.
 
 ---
 
@@ -79,7 +79,7 @@
 | **Direct Product Cost (COGS)** | **USD 3,783,478.80** | Represents `39.86 %` of net sales revenue. |
 | **Gross Profit (`Gross Margin %`)** | **USD 5,708,196.34 (`60.14 %`)** | Consistent monthly margin stability, peaking in May (**USD 992.28 K**). |
 | **Total Marketing Spend** | **USD 2,871,843.53** | Evenly allocated: `social` (`34.01 %`), `organic` (`33.87 %`), and `paid_search` (`32.12 %`). |
-| **Net Profit (`Net Margin %`)** | **USD 2,836,352.81 (`29.88 %`)** | Confirms strong bottom-line viability of the subscription model. |
+| **Net Profit (`Net Margin %`)** | **USD 2,836,352.81 (`29.88 %`)** | Led by **`paid_search`** (`USD 1.02 M` net · `32.27 %` margin) and **Colombia** (`USD 961.35 K` net · `30.36 %`). |
 | **Average Ticket / Basket Size** | **USD 386.00 / `1.51` units** | Uniform unit economics across *Mexico*, *Colombia*, and *Argentina*. |
 
 * **SKU Margin Leak (`Laptop-Gaming-16GB`):** The only unprofitable product in the catalog, posting a **gross loss of -USD 91,602.07** (`-USD 22.02/unit` across `4,160` units sold). Post-discount net realized price (`USD 258.66/unit`) falls below unit cost (`USD 280.68/unit`). Conversely, **`Vacuum-Pro-Black`** leads both unit volume (`6,203` units) and gross profit (**USD 1,499,985.06**).
@@ -90,8 +90,8 @@
 * **Critical Bottleneck:** Transitioning from **`begin_checkout` (`7,208` users)** to **`add_payment_info` (`6,250` users)** loses **`958` users** (`-13.29 %` step drop), representing **`61.57 %` of all funnel attrition**. Once payment info is entered, purchase completion reaches **`99.84 %`**.
 
 #### 🔁 3. Cohort Retention (`users` & `user_activity`)
-* Weighted retention across `8,000` registered users stands at **`42.00 %` in Week 1** (`3,360` users), **`41.94 %` in Week 2** (`3,355`), and **`41.88 %` in Week 3** (`3,350`).
-* Churn occurs predominantly within the first 7 days (`approx. 58 %` inactive); users retained past Week 1 exhibit a virtually flat retention curve through Week 3 (cumulative drop of just **`-0.12` percentage points**).
+* Weighted active retention across `8,000` registered users stands at **`42.00 %` in Week 1** (`3,360` users), **`41.94 %` in Week 2** (`3,355`), and **`41.88 %` in Week 3** (`3,350`).
+* Churn occurs predominantly within the first 7 days (`approx. 58 %` inactive), highlighting an early onboarding opportunity.
 
 #### 🧪 4. Checkout UI A/B Experiment (`experiment_checkout_ui.csv`)
 * **Control (`n = 4,965`):** `15.69 %` conversion (`779` purchases).
@@ -111,8 +111,8 @@
 
 ### ⚠️ Limitations & Next Steps
 
-* **Limitations:** `marketing_clean.csv` is aggregated daily by country and channel without campaign- or user-level attribution keys, preventing direct order-level CAC/ROAS joins without attribution modeling.
-* **Next Steps:** Incorporate proportional CAC allocation by country/channel in a tabular model, track 90-day cohort LTV, and publish the report to **Power BI Service** with scheduled data refresh.
+* **Limitations:** `marketing_clean.csv` is aggregated daily by country and channel without campaign- or user-level attribution keys, preventing direct order-level CAC/ROAS joins without multi-touch attribution modeling.
+* **Next Steps:** Incorporate multi-touch CAC attribution at the order level, track 90-day cohort LTV, and publish the report to **Power BI Service** with scheduled data refresh.
 
 ---
 
@@ -136,7 +136,7 @@
 └── README.md                                 # Bilingual executive & technical documentation
 ```
 
-1. **Notebook (`Python` & `SQL`):** Clone the repository, install dependencies (`pandas`, `numpy`, `scipy`, `statsmodels`, `sqlalchemy`, `psycopg2-binary`, `seaborn`, `matplotlib`), and run `S12 Estudiante_Proyecto_Final.ipynb` sequentially.
+1. **Notebook (`Python` & `SQL`):** Clone the repository, configure environment variables (`DB_USER`, `DB_PWD`, `DB_HOST`, `DB_PORT`, `DB_NAME`) if connecting to a live PostgreSQL instance, install dependencies (`pandas`, `numpy`, `scipy`, `statsmodels`, `sqlalchemy`, `psycopg2-binary`, `seaborn`, `matplotlib`), and review `S12 Estudiante_Proyecto_Final.ipynb`.
 2. **Interactive Dashboard (`Power BI`):** Open `Proyecto_final_alexander_ortiz.pbix` in **Power BI Desktop** or access the deliverables and clean datasets on [Google Drive](https://drive.google.com/drive/folders/11IkG3pWF1LYpc9_hJrFq9wa0lQCzb_YT?usp=sharing).
 
 [⬆️ Back to top](#top)
@@ -164,7 +164,7 @@
 3. **Diagnóstico de conversión (`PostgreSQL`):** Construir el embudo completo de compra (`first_visit` → `purchase`) y cuantificar el punto crítico de abandono (*drop-off*).
 4. **Retención longitudinal (`PostgreSQL`):** Medir la permanencia semanal (`S1` a `S3`) por cohortes mensuales de registro.
 5. **Validación causal (`Python` / Estadística Inferencial):** Evaluar mediante contraste de hipótesis si la nueva UI del *checkout* genera un incremento estadísticamente significativo en la tasa de conversión.
-6. **Comunicación ejecutiva (`Power BI`):** Sintetizar el desempeño comercial y financiero en un tablero interactivo de dos niveles (*Overview Ejecutivo* y *Detalle por Producto* con *drill-through*).
+6. **Comunicación ejecutiva (`Power BI`):** Sintetizar el desempeño comercial y financiero en un tablero interactivo de dos niveles (*Overview Ejecutivo* y *Detalle por Producto* con *drill-through*) integrando las métricas completas de P&L.
 
 ---
 
@@ -194,9 +194,9 @@
    * Truncamiento mensual (`DATE_TRUNC('month', CAST(fecha_registro AS DATE))`) y cruce `LEFT JOIN` contra `user_activity` para evaluar retención en ventanas semanales (`días 1–7`, `8–14` y `15–21`).
 4. **Experimentación A/B (`SciPy` & `Statsmodels`):**
    * Contraste bilateral con **Prueba Z de dos proporciones** (`proportions_ztest`) y validación cruzada con **Chi-cuadrado de independencia** (`chi2_contingency`) a un nivel de significancia `alpha = 0,05`, complementado con desagregación por dispositivo (`desktop` vs. `mobile`).
-5. **Modelado Estrella y Visualización (`Power BI Desktop` · `DAX`):**
-   * Implementación de **esquema estrella** con `orders_clean` como tabla de hechos conectada a `catalog_clean`, `Dim_Fecha`, `Dim_Pais` y `Dim_Canal`, más la tabla dedicada `_Medidas` (excluyendo `marketing_clean` del modelo visual para evitar duplicidades por distinta granularidad).
-   * Desarrollo de medidas DAX de inteligencia de tiempo (`Revenue Mes Anterior`, variaciones MoM) y formato condicional dinámico para alertas de margen negativo.
+5. **Modelado Constelación y Visualización (`Power BI Desktop` · `DAX`):**
+   * Implementación de **esquema constelación (Galaxy Schema)** conectando ambas tablas de hechos (`orders_clean` y `marketing_clean`) mediante dimensiones conformadas compartidas (`Dim_Fecha`, `Dim_Pais` y `Dim_Canal`), junto con `catalog_clean` y la tabla dedicada `_Medidas`.
+   * Desarrollo de medidas DAX de P&L e inteligencia de tiempo (`Gasto Marketing`, `Profit Neto`, `Margen Neto %`, `Revenue Mes Anterior`, variaciones MoM) y formato condicional dinámico para alertas de margen negativo.
 
 ---
 
@@ -209,7 +209,7 @@
 | **Costo Total de Productos** | **USD 3.783.478,80** | Representa el `39,86 %` de los ingresos netos de venta. |
 | **Utilidad Bruta (`Margen Bruto %`)** | **USD 5.708.196,34 (`60,14 %`)** | Estabilidad operativa mensual con pico de utilidad en mayo (**USD 992,28 mil**). |
 | **Inversión Total en Marketing** | **USD 2.871.843,53** | Asignación balanceada: `social` (`34,01 %`), `organic` (`33,87 %`) y `paid_search` (`32,12 %`). |
-| **Profit Neto (`Margen Neto %`)** | **USD 2.836.352,81 (`29,88 %`)** | Confirma la viabilidad financiera integral del modelo de suscripción. |
+| **Profit Neto (`Margen Neto %`)** | **USD 2.836.352,81 (`29,88 %`)** | Liderado por **`paid_search`** (`USD 1,02 M` netos · `32,27 %`) y **Colombia** (`USD 961,35 mil` · `30,36 %`). |
 | **Ticket Promedio / Canasta** | **USD 386,00 / `1,51` uds.** | Promedio estable a lo largo de los tres mercados (*México*, *Colombia* y *Argentina*). |
 
 * **Alerta de margen por SKU (`Laptop-Gaming-16GB`):** Es el único producto no rentable del portafolio, con una **pérdida bruta de -USD 91.602,07** (`-USD 22,02` por unidad en `4.160` unidades vendidas). Su precio neto efectivo tras descuentos (`USD 258,66/ud.`) queda por debajo de su costo unitario (`USD 280,68/ud.`). En contraste, **`Vacuum-Pro-Black`** lidera tanto el volumen (`6.203` unidades) como la utilidad bruta (**USD 1.499.985,06**).
@@ -220,8 +220,8 @@
 * **Cuello de botella crítico:** La transición entre **`begin_checkout` (`7.208` usuarios)** y **`add_payment_info` (`6.250` usuarios)** pierde **`958` usuarios** (`-13,29 %` en el paso), concentrando el **`61,57 %` de toda la fuga del embudo**. Una vez ingresado el medio de pago, el cierre hacia `purchase` alcanza el **`99,84 %`**.
 
 #### 🔁 3. Retención por Cohortes (`users` & `user_activity`)
-* La retención ponderada sobre `8.000` usuarios registrados es de **`42,00 %` en Semana 1** (`3.360` usuarios), **`41,94 %` en Semana 2** (`3.355`) y **`41,88 %` en Semana 3** (`3.350`).
-* El abandono se concentra durante los primeros 7 días (`aprox. 58 %` sin actividad); quienes superan la Semana 1 exhiben una curva casi plana hacia la Semana 3 (caída acumulada de apenas **`-0,12` puntos porcentuales**).
+* La retención activa ponderada sobre `8.000` usuarios registrados es de **`42,00 %` en Semana 1** (`3.360` usuarios), **`41,94 %` en Semana 2** (`3.355`) y **`41,88 %` en Semana 3** (`3.350`).
+* El abandono se concentra durante los primeros 7 días (`aprox. 58 %` sin actividad), evidenciando una oportunidad clave de activación temprana.
 
 #### 🧪 4. Experimento A/B en Checkout UI (`experiment_checkout_ui.csv`)
 * **Control (`n = 4.965`):** `15,69 %` de conversión (`779` compras).
@@ -235,14 +235,14 @@
 1. **Reestructuración comercial de `Laptop-Gaming-16GB` (Finanzas / Pricing):** Establecer un piso mínimo de precio neto de **USD 310,00** (restringiendo cupones de descuento sobre este SKU) o renegociar el costo con el proveedor (*Fuller, Pena and Myers*) por debajo de **USD 235,00** para recuperar un margen bruto positivo superior al `10 %`.
 2. **Optimización de fricción en el paso de pago (Producto / UX):** Priorizar mejoras en la transición `begin_checkout` → `add_payment_info` (autocompletado de tarjetas, billeteras digitales de un clic y validación en tiempo real), enfocando el rediseño en **dispositivos móviles (`mobile`)**, donde existe una brecha de `-5,44` pp frente a escritorio.
 3. **Iteración controlada antes del despliegue A/B (Experimentación):** **Descartar el lanzamiento global** de la variante actual de UI. Diseñar una segunda iteración centrada específicamente en reducir campos del formulario de pago en `mobile` y evaluar nuevamente bajo potencia estadística (`80 %`, `alpha = 0,05`).
-4. **Programa de activación temprana en los primeros 7 días (Growth / CRM):** Dado que la retención se estabiliza en torno al `42 %` tras la primera semana, implementar flujos automatizados de *onboarding* y beneficios de primera recompra entre los días `1` y `6` posteriores al registro para elevar el piso de activación.
+4. **Programa de activación temprana en los primeros 7 días (Growth / CRM):** Implementar flujos automatizados de *onboarding* y beneficios de primera recompra entre los días `1` y `6` posteriores al registro para elevar el piso de retención de la Semana 1 (`42,00 %`).
 
 ---
 
 ### ⚠️ Limitaciones y Próximos Pasos
 
 * **Limitaciones actuales:** La tabla `marketing_clean.csv` se encuentra agregada a nivel diario por país y canal (sin identificador de usuario o campaña individual), por lo que el cálculo de CAC y ROI a nivel de orden requiere modelos de atribución *multi-touch* en futuras fases.
-* **Próximos pasos:** Integrar el costo de adquisición (`marketing_clean`) mediante asignación proporcional por país/canal en un modelo tabular avanzado, incorporar métricas de LTV a 90 días por cohorte y publicar el reporte en **Power BI Service** con actualización programada.
+* **Próximos pasos:** Incorporar atribución *multi-touch* de CAC a nivel de orden, integrar métricas de LTV a 90 días por cohorte y publicar el reporte en **Power BI Service** con actualización programada.
 
 ---
 
@@ -266,7 +266,7 @@
 └── README.md                                 # Documentación ejecutiva y técnica del proyecto
 ```
 
-1. **Notebook (`Python` & `SQL`):** Clona el repositorio, instala las dependencias (`pandas`, `numpy`, `scipy`, `statsmodels`, `sqlalchemy`, `psycopg2-binary`, `seaborn`, `matplotlib`) y ejecuta `S12 Estudiante_Proyecto_Final.ipynb` de forma secuencial.
+1. **Notebook (`Python` & `SQL`):** Clona el repositorio, configura las variables de entorno (`DB_USER`, `DB_PWD`, `DB_HOST`, `DB_PORT`, `DB_NAME`) si deseas conectar a una instancia PostgreSQL activa, instala las dependencias (`pandas`, `numpy`, `scipy`, `statsmodels`, `sqlalchemy`, `psycopg2-binary`, `seaborn`, `matplotlib`) y revisa `S12 Estudiante_Proyecto_Final.ipynb`.
 2. **Dashboard Interactivo (`Power BI`):** Abre `Proyecto_final_alexander_ortiz.pbix` en **Power BI Desktop** o accede directamente a los entregables y archivos limpios en [Google Drive](https://drive.google.com/drive/folders/11IkG3pWF1LYpc9_hJrFq9wa0lQCzb_YT?usp=sharing).
 
 [⬆️ Volver arriba](#top)
@@ -274,10 +274,6 @@
 ---
 
 ## 👤 Author / Autor
-
-**Rafael Alexander Ortiz Montañez, PhD**  
-*Data Analytics Educator & Mentor | Python, SQL, Power BI & Excel*  
-GitHub: [@PhDAlexanderOrtiz](https://github.com/PhDAlexanderOrtiz)
 
 **Rafael Alexander Ortiz Montañez, PhD**  
 *Data Analytics Educator & Mentor | Python, SQL, Power BI & Excel*  
